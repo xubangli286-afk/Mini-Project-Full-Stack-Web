@@ -59,9 +59,7 @@ let currentPage = 1;
 let searchTimeout = null;
 let suggestTimeout = null;
 
-/* =========================
-   LOAD TABLE
-========================= */
+/* LOAD TABLE*/
 function loadTickets(page = 1) {
     currentPage = page;
 
@@ -76,21 +74,15 @@ function loadTickets(page = 1) {
         });
 }
 
-/* =========================
-   INITIAL LOAD
-========================= */
+/* INITIAL LOAD*/
 loadTickets();
 
-/* =========================
-   PAGINATION
-========================= */
+/* PAGINATION */
 function goToPage(page) {
     loadTickets(page);
 }
 
-/* =========================
-   MANUAL SEARCH (KEYUP)
-========================= */
+/* MANUAL SEARCH (KEYUP)*/
 document.getElementById("searchTicket").addEventListener("keyup", function () {
 
     // if user edits manually, reset booking ID
@@ -104,9 +96,7 @@ document.getElementById("searchTicket").addEventListener("keyup", function () {
 
 });
 
-/* =========================
-   AUTOCOMPLETE
-========================= */
+/*  AUTOCOMPLETE */
 document.getElementById("searchTicket").addEventListener("input", function () {
 
     let query = this.value;

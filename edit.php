@@ -47,6 +47,34 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $bookingDate = $_POST['bookingDate'];
     $quantities = $_POST['quantity'];
 
+    // Prevent past date
+    if ($bookingDate < date('Y-m-d')) {
+        $_SESSION['alert'] = "Booking date cannot be in the past!";
+        $_SESSION['alert_type'] = "warning";
+        header("Location: edit.php?booking_id=" . $booking_id);
+        exit();
+    }
+
+    $anyTicket = false;
+
+    foreach($ticketPrices as $type => $price){
+
+        $qty = intval($quantities[$type] ?? 0);
+
+        if ($qty > 0) {
+            $anyTicket = true;
+        }
+    }
+
+    // Must select at least one ticket
+    if (!$anyTicket) {
+        $_SESSION['alert'] = "Please select at least one ticket!";
+        $_SESSION['alert_type'] = "warning";
+        header("Location: edit.php?booking_id=" . $booking_id);
+        exit();
+    }
+
+    // Proceed update
     foreach($ticketPrices as $type => $price){
 
         $qty = intval($quantities[$type] ?? 0);
@@ -60,6 +88,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         mysqli_stmt_execute($stmt);
     }
 
+    $_SESSION['success'] = "Booking updated successfully!";
     header("Location: history.php");
     exit();
 }
@@ -88,6 +117,16 @@ background-color:#90caf9;
 
 <div class="col-md-6 col-lg-5">
 <div class="card p-4">
+
+<?php if(isset($_SESSION['alert'])): ?>
+    <div class="alert alert-<?php echo $_SESSION['alert_type'] ?? 'info'; ?> alert-dismissible fade show">
+        <?php 
+            echo htmlspecialchars($_SESSION['alert']); 
+            unset($_SESSION['alert'], $_SESSION['alert_type']);
+        ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
 
 <h3 class="text-center mb-4">Edit Museum Ticket</h3>
 

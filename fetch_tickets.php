@@ -104,7 +104,7 @@ if (empty($bookings)) {
         // =========================
         // ACTION BUTTON
         // =========================
-        $actionBtn = "<a href='view_booking.php?booking_id={$booking_id}' class='btn btn-sm btn-info'>View</a> ";
+        $actionBtn = "<a href='view_booking.php?booking_id={$booking_id}' class='btn btn-sm btn-primary'>View</a> ";
 
         if ($status === 'Confirmed') {
 

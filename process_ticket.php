@@ -53,7 +53,7 @@ if (isset($_POST['confirm'])) {
 <div class="card p-3 mb-3">
 <h3>Process Booking #<?= $booking_id ?></h3>
 
-<p>Are you sure you want to mark this booking as <b>Paid</b>?</p>
+<p>Are you sure you want to mark this booking as <b>Confirmed</b>?</p>
 
 <form method="POST">
     <button name="confirm" class="btn btn-success">Yes</button>

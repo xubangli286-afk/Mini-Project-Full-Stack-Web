@@ -144,7 +144,7 @@ body {
             <a href="uploads/receipts/<?php echo htmlspecialchars($image); ?>"
                target="_blank"
                class="btn btn-sm btn-danger">
-                📄 View PDF Receipt
+                 View PDF Receipt
             </a>
 
         <?php else: ?>

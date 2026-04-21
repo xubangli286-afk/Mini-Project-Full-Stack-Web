@@ -13,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty($username) || empty($password)) {
         $_SESSION['alert'] = "Both username and password are required!";
         $_SESSION['alert_type'] = "warning";
-        header("Location: index.php"); 
+        header("Location: admin_login.php"); 
         exit();
     }
 
@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             setcookie("username", $row['username'], time() + 3600, "/");
 
             // Redirect to the view users page upon successful login
-            header("Location: view_users.php");
+            header("Location: admin_dashboard.php");
             exit();
         } else {
             // Password validation if the password is correct or wrong

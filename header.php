@@ -2,6 +2,8 @@
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
+
+$current = basename($_SERVER['PHP_SELF']);
 ?>
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
@@ -10,29 +12,51 @@ if (session_status() == PHP_SESSION_NONE) {
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
         <span class="navbar-toggler-icon"></span>
     </button>
-	<!-- Navbar buttons -->
+
+    <!-- Navbar buttons -->
     <div class="collapse navbar-collapse" id="navMenu">
         <ul class="navbar-nav ms-auto">
-			<?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'Customer'): ?>
+
+            <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'Customers'): ?>
+                <li class="nav-item">
+                    <a class="nav-link <?= $current == 'booking.php' ? 'active' : '' ?>" href="booking.php">
+                        Book Tickets
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $current == 'history.php' ? 'active' : '' ?>" href="history.php">
+                        My Tickets
+                    </a>
+                </li>
+            <?php endif; ?>
+
+            <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'Staff'): ?>
+                <li class="nav-item">
+                    <a class="nav-link <?= $current == 'admin_dashboard.php' ? 'active' : '' ?>" href="admin_dashboard.php">
+                        Admin Dashboard
+                    </a>
+                </li>
+				
 				<li class="nav-item">
-					<a class="nav-link" href="booking.php">Book Tickets</a>
-				</li>
+                    <a class="nav-link <?= $current == 'view_users.php' ? 'active' : '' ?>" href="view_users.php">
+                        View Users
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $current == 'customers_tickets.php' ? 'active' : '' ?>" href="customers_tickets.php">
+                        Ticket Processing
+                    </a>
+                </li>
 				<li class="nav-item">
-					<a class="nav-link" href="history.php">My Tickets</a>
-				</li>
-			<?php endif; ?>
-			<?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'Staff'): ?>
-				<li class="nav-item">
-					<a class="nav-link" href="view_users.php">View Users</a>
-				</li>
-				<li class="nav-item">
-					<a class="nav-link" href="customers_tickets.php">Ticket Processing</a>
-				</li>
-				<li class="nav-item">
-					<a class="nav-link" href="sales_report.php">Sales Report</a>
-				</li>
-			<?php endif; ?>
-            <li class="nav-item"><a class="nav-link" href="logout.php">Logout</a></li>
+                    <a class="nav-link <?= $current == 'sales_report.php' ? 'active' : '' ?>" href="sales_report.php">
+                        Sales Report
+                    </a>
+                </li>
+            <?php endif; ?>
+            <li class="nav-item">
+                <a class="nav-link" href="logout.php">Logout</a>
+            </li>
+
         </ul>
     </div>
 </div>
